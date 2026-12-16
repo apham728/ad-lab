@@ -29,7 +29,13 @@ add once project is finished
 | DNS forwarder | |
 
 ## Setup Summary
-1.
+1. Install Windows Server 2025 and promote it to a domain controller
+2. Join Windows client to the domain and log in with a domain account
+3. Create users and groups based on roles such as HR, IT, Sales, etc.
+4. Set a password policy and Group Policy settings (such as mapped drive)
+5. Break things on purpose/replicate IT tickets to gain practice and experience in managing Active Directory
+
+Full steps: [docs/setup.md](docs/setup.md)
 
 ## Help Desk Scenarios Practiced
 | # | Scenario | Steps taken | Result |
