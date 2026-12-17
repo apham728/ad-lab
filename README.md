@@ -13,7 +13,7 @@ add once project is finished
 ## Tools Used
 - VirtualBox 7.2.22
 - Windows 11 Enterprise 26H2 ISO
-- Windows Server 2025 ISO
+- Windows Server 2022 ISO
 
 ## Environment Details
 | Component | Details |
@@ -21,15 +21,15 @@ add once project is finished
 | Host machine | Windows 11, 32 GB RAM |
 | Hypervisor | VirtualBox |
 | Domain | |
-| Domain Controller | |
+| Domain Controller | DC1, Windows Server 2022 Standard Evaluation (Desktop Experience), 2 CPUs, 4GB RAM, 60GB Disk |
 | Client(s) | |
-| Network | |
+| Network | NAT Network `labnet` |
 | DC1 IP | |
 | DHCP scope | |
 | DNS forwarder | |
 
 ## Setup Summary
-1. Install Windows Server 2025 and promote it to a domain controller
+1. Install Windows Server 2022 and promote it to a domain controller
 2. Join Windows client to the domain and log in with a domain account
 3. Create users and groups based on roles such as HR, IT, Sales, etc.
 4. Set a password policy and Group Policy settings (such as mapped drive)
