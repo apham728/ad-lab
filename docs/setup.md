@@ -1,4 +1,4 @@
-## 1. Prerequisites
+## Prerequisites
 
 | Item | Version | Source |
 |---|---|---|
@@ -6,13 +6,56 @@
 | Windows 11 Enterprise ISO | 26H2 | [Microsoft Evaluation Center](https://info.microsoft.com/ww-landing-windows-11-enterprise.html) |
 | Windows Server 2022 ISO | 64 bit | [Microsoft Evaluation Center](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022) |
 
-## 2. Network Setup
+## 1. Network Setup
 1. Install VirtualBox with the default options and open the program
 2. VirtualBox > File > Tools > Network > NAT Network
 ![Navigating to NAT Network](../screenshots/01-nat-network.png)
-4. Click Create and set the following values:
+4. Click **Create** and set the following values:
     - Name: `labnet`
     - IPv4 Prefix: `192.168.10.0/24`
     - Enable DHCP  
 ![NAT Network Setting](../screenshots/02-nat-network.png)
-5. Click Apply
+5. Click **Apply**
+
+## 2. Making the DC virtual machine
+1. VirtualBox > Machine > New
+2. For ISO Image, choose your downloaded Windows Server 2022 ISO  
+![Navigating to making DC VM](../screenshots/03-dc-machine.png)
+3. Set the following settings:
+    - Name: `DC1`
+    - Uncheck `Proceed with Unattended Installation`
+    - OS: `Microsoft Windows`
+    - OS Version: `Windows Server 2022 (64-bit)`  
+![DC VM Settings](../screenshots/04-dc-settings.png)
+4. Open the **Specify virtual hardware** section and set the following settings:
+    - Base Memory: `4096 MB`
+    - Number of CPUs: `2`  
+![DC VM Settings](../screenshots/05-dc-settings.png)
+5. Open the **Specify virtual hard disk** section and set the following settings:
+    - Disk Size: `60.00 GB`  
+![DC VM Settings](../screenshots/06-dc-settings.png)
+6. Click **Finish**
+7. Go to the **Machines** menu on the left sidebar, click on DC1 machine, and open the settings for the DC1 VM  
+![Machine Menu](../screenshots/07-machine-menu.png)
+8. Go to the **Network** tab and set the following settings:
+     - Attached to: `NAT Network`
+     - Name: `labnet`  
+![DC1 Settings](../screenshots/08-dc1-settings.png)
+9. Click **Ok**
+
+## 3. Installing the Windows Server
+1. Start up the DC1 VM
+2. Select your language and other preferences, click **Next**, and then click **Install now**
+3. Select **Windows Server 2022 (Desktop Experience)**  
+![Installing Windows Server](../screenshots/09-installing-server.png)
+4. Accept license terms, click **Next**, and choose **Custom: Install Windows Server Operating System only**
+5. Select the unallocated disk and click **Next**, the server will begin installing
+6. After installation, set a password and have a way to remember it, then click **Finish**
+7. Go to Input > Keyboard > Insert Ctrl-Alt-Del  
+![Unlocking log in screen](../screenshots/10-unlock.png)
+8. Log in and go Devices > Insert Guest Additions CD image  
+![Installing Guest Additions](../screenshots/11-guest-additions.png)
+9. Open File Explorer in the VM, open the CD drive on the left sidebar, run **VBoxWindowsAdditions** and install, and then select **Reboot now**
+10. Log in, go to Settings > Update & Security and continue checking for updates and installing after each reboot until there are none left
+11. Take a snapshot to come back to in case of any future issues (Machine > Take Snapshot -> Name: `fresh-install`)
+
