@@ -59,3 +59,23 @@
 10. Log in, go to Settings > Update & Security and continue checking for updates and installing after each reboot until there are none left
 11. Take a snapshot to come back to in case of any future issues (Machine > Take Snapshot -> Name: `fresh-install`)
 
+## 4. Renaming the server and setting a static IP
+1. Run `ipconfig /all` in Powershell and note down the **Default Gateway**  
+![Default Gateway](../screenshots/12-default-gateway.png)
+3. Rename the server and restart:
+> Devices > Shared Clipboard > Host to Guest to enable copy paste from host machine to VM
+```Powershell
+Rename-Computer -NewName "DC1" -Restart
+```
+3. List the adapter name and set the static IP and DNS. Use Default Gateway IP found from step 1.
+```Powershell
+Get-NetAdapter
+
+New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.10.10 -PrefixLength 24 -DefaultGateway 192.168.10.1
+
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.10.10
+```
+4. Confirm the settings:
+     - `ipconfig /all` to confirm hostname and that DNS points to itself (allows DC1 to host DNS for domain)  
+![ipconfig /all](../screenshots/13-ip-config-all.png)
+   
