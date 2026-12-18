@@ -78,4 +78,22 @@ Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.1
 4. Confirm the settings:
      - `ipconfig /all` to confirm hostname and that DNS points to itself (allows DC1 to host DNS for domain)  
 ![ipconfig /all](../screenshots/13-ip-config-all.png)
+5. Take snapshot (Machine > Take Snapshot -> Name: `static-ip`)
+
+## 5. Install AD DS and promote to domain controller
+> Promotion makes DC1 turn from a plain server -> first domain controller of a new forest
+1. Server Manager > Manage > Add Roles and Features
+
+3. Click Next until you get to **Server Roles**
+4. Check **Active Directory Domain Services** and click **Add Features**  
+![Install AD DS](../screenshots/14-install-ad-ds.png)
+5. Complete the installation process and then click on the flag with yellow warning icon and click **Promote this server to a domain controller**  
+![Promoting server to domain controller](../screenshots/15-promote-dc.png)
+6. Choose **Add a new forest** and enter a name such as `local.lab` for root domain name
+![Add new forest](../screenshots/16-promote-dc.png)
+7. Set a password for Directory Services Restore Mode (DSRM) that you will remember
+8. Ignore the warning on the DNS delegation screen and continue next and set the NETBIOS domain name as **LAB**
+9. Complete the installation process
+10. Log in after reboot as `LAB\Administrator`
+
    
