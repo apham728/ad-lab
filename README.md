@@ -20,13 +20,12 @@ add once project is finished
 | --- | --- |
 | Host machine | Windows 11, 32 GB RAM |
 | Hypervisor | VirtualBox |
-| Domain | |
+| Domain | `local.lab` |
 | Domain Controller | DC1, Windows Server 2022 Standard Evaluation (Desktop Experience), 2 CPUs, 4GB RAM, 60GB Disk |
 | Client(s) | |
 | Network | NAT Network `labnet` |
-| DC1 IP | |
-| DHCP scope | |
-| DNS forwarder | |
+| DC1 IP | 192.168.10.10 (static) |
+| DNS forwarder | 8.8.8.8 |
 
 ## Setup Summary
 1. Install Windows Server 2022 and promote it to a domain controller
