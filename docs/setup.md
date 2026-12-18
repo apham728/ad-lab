@@ -83,17 +83,23 @@ Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.1
 ## 5. Install AD DS and promote to domain controller
 > Promotion makes DC1 turn from a plain server -> first domain controller of a new forest
 1. Server Manager > Manage > Add Roles and Features
-
-3. Click Next until you get to **Server Roles**
-4. Check **Active Directory Domain Services** and click **Add Features**  
+2. Click Next until you get to **Server Roles**
+3. Check **Active Directory Domain Services** and click **Add Features**  
 ![Install AD DS](../screenshots/14-install-ad-ds.png)
-5. Complete the installation process and then click on the flag with yellow warning icon and click **Promote this server to a domain controller**  
+4. Complete the installation process and then click on the flag with yellow warning icon and click **Promote this server to a domain controller**  
 ![Promoting server to domain controller](../screenshots/15-promote-dc.png)
-6. Choose **Add a new forest** and enter a name such as `local.lab` for root domain name
+5. Choose **Add a new forest** and enter a name such as `local.lab` for root domain name
 ![Add new forest](../screenshots/16-promote-dc.png)
-7. Set a password for Directory Services Restore Mode (DSRM) that you will remember
-8. Ignore the warning on the DNS delegation screen and continue next and set the NETBIOS domain name as **LAB**
-9. Complete the installation process
-10. Log in after reboot as `LAB\Administrator`
+6. Set a password for Directory Services Restore Mode (DSRM) that you will remember
+7. Ignore the warning on the DNS delegation screen and continue next and set the NETBIOS domain name as **LAB**
+8. Complete the installation process
+9. Log in after reboot as `LAB\Administrator`
 
-   
+## 6. Verify AD users and computers
+1. Server Manager > Tools > Active Directory Users and Computers
+![AD Users and Computers](../screenshots/17-ad-users.png)
+2. You should see `local.lab`. Open it up and folders for Users, Domain Controllers, Computers, etc. should appear
+3. Go into the **Domain Controller** folder and verify DC1 is listed inside
+![AD Users and Computers](../screenshots/18-ad-users.png)
+4. Once DC1 is verified, take a snapshot (Machine > Take Snapshot -> Name: `AD-promoted`)
+
